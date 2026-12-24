@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas Gift for My Princess 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red-dark: #5c0000;
+      --red-main: #9b0000;
+      --red-bright: #c9184a;
+      --gold: #ffd166;
+      --cream: #fff8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #b50000 0%, #7a0000 50%, #3d0000 100%);
+      color: var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Snowfall Canvas */
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Decorative Christmas Elements */
+    .decor-tree {
+      position: fixed;
+      bottom: 10px;
+      left: 15px;
+      font-size: 4.5rem;
+      z-index: 2;
+      filter: drop-shadow(0 0 15px rgba(255, 209, 102, 0.5));
+      animation: float 3.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .decor-santa {
+      position: fixed;
+      bottom: 10px;
+      right: 15px;
+      font-size: 4.5rem;
+      z-index: 2;
+      filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.4));
+      animation: float 4s ease-in-out infinite reverse;
+      pointer-events: none;
+    }
+
+    .decor-top {
+      position: fixed;
+      top: 10px;
+      width: 100%;
+      text-align: center;
+      font-size: 1.8rem;
+      letter-spacing: 12px;
+      z-index: 2;
+      pointer-events: none;
+      text-shadow: 0 0 10px rgba(255, 209, 102, 0.8);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 5;
+      width: 92%;
+      max-width: 780px;
+      margin: 40px auto;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 209, 102, 0.45);
+      border-radius: 28px;
+      padding: 35px 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      text-align: center;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+      animation: fadeIn 0.7s ease;
+    }
+
+    .romantic-title {
+      font-family: 'Great Vibes', cursive;
+      color: var(--gold);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+      line-height: 1.25;
+    }
+
+    /* Page 1: Password */
+    .hero-img {
+      width: 100%;
+      max-width: 360px;
+      height: 360px;
+      object-fit: cover;
+      border-radius: 22px;
+      border: 4px solid var(--gold);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      margin-bottom: 22px;
+    }
+
+    .pass-prompt {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.55rem;
+      margin-bottom: 18px;
+      color: #ffe5ec;
+    }
+
+    .pass-form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .pass-input {
+      width: 240px;
+      padding: 12px 18px;
+      font-size: 1.15rem;
+      text-align: center;
+      letter-spacing: 3px;
+      border-radius: 50px;
+      border: 2px solid var(--gold);
+      background: rgba(255, 255, 255, 0.92);
+      color: #5c0000;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .pass-input:focus {
+      box-shadow: 0 0 18px rgba(255, 209, 102, 0.8);
+      transform: scale(1.03);
+    }
+
+    .btn {
+      padding: 12px 34px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ffd166, #f4a261);
+      color: #4a0000;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 10px 25px rgba(255, 209, 102, 0.5);
+    }
+
+    .error-msg {
+      color: #ffccd5;
+      font-size: 0.95rem;
+      min-height: 22px;
+      font-weight: 500;
+    }
+
+    /* Page 2: Question */
+    .question-text {
+      font-size: 3.4rem;
+      margin: 20px 0 18px;
+    }
+
+    .taunt-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.45rem;
+      color: #ffd6e0;
+      min-height: 36px;
+      margin-bottom: 24px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      min-height: 80px;
+      position: relative;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #2b9348, #55a630);
+      color: #fff;
+      font-size: 1.3rem;
+      padding: 14px 44px;
+      box-shadow: 0 10px 25px rgba(43, 147, 72, 0.45);
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.1);
+      box-shadow: 0 12px 30px rgba(85, 166, 48, 0.65);
+    }
+
+    .btn-no {
+      background: linear-gradient(135deg, #ff4d6d, #c9184a);
+      color: #fff;
+      font-size: 1.2rem;
+      padding: 13px 36px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      z-index: 999;
+      transition: left 0.2s ease, top 0.2s ease, transform 0.2s;
+    }
+
+    /* Page 3: Love Letter */
+    .photo-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 22px 0;
+    }
+
+    .photo-row img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 3px solid var(--gold);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+      transition: transform 0.35s ease;
+    }
+
+    .photo-row img:hover {
+      transform: scale(1.05) rotate(1deg);
+    }
+
+    .letter-box {
+      background: rgba(255, 248, 240, 0.12);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      border-radius: 20px;
+      padding: 28px 24px;
+      margin: 24px 0;
+      text-align: center;
+    }
+
+    .letter-title {
+      font-size: 3rem;
+      margin-bottom: 18px;
+    }
+
+    .letter-body {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      line-height: 1.85;
+      color: #fff5f7;
+    }
+
+    .letter-body p {
+      margin-bottom: 16px;
+    }
+
+    .letter-signature {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.2rem;
+      color: var(--gold);
+      margin-top: 18px;
+    }
+
+    @media (max-width: 650px) {
+      .hero-img { height: 290px; }
+      .question-text { font-size: 2.5rem; }
+      .letter-title { font-size: 2.3rem; }
+      .photo-row { grid-template-columns: 1fr; }
+      .photo-row img { height: 260px; }
+      .decor-tree, .decor-santa { font-size: 2.8rem; }
+      .decor-top { font-size: 1.3rem; letter-spacing: 6px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Snowfall -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Christmas Decorations -->
+  <div class="decor-top">✨🎄🎁❄️⭐🎅✨</div>
+  <div class="decor-tree">🎄</div>
+  <div class="decor-santa">🎅</div>
+
+  <div class="container">
+    <!-- PAGE 1: PASSWORD -->
+    <div id="page-password" class="page active">
+      <img src="158290.png" alt="Our Love" class="hero-img" />
+      <h2 class="pass-prompt">Enter the password of our love 💖</h2>
+      <div class="pass-form">
+        <input type="password" id="password-input" class="pass-input" placeholder="••••••" maxlength="10" />
+        <button class="btn btn-primary" onclick="checkPassword()">Unlock Gift 🎁</button>
+        <div id="error-msg" class="error-msg"></div>
+      </div>
+    </div>
+
+    <!-- PAGE 2: QUESTION -->
+    <div id="page-question" class="page">
+      <h1 class="romantic-title question-text">Will you be my christmas gift this year? 💖</h1>
+      <div id="taunt-text" class="taunt-text"></div>
+      <div class="btn-group">
+        <button class="btn btn-yes" onclick="goToLetter()">YES 💖</button>
+        <button id="no-btn" class="btn btn-no" onclick="moveNoButton()">NO</button>
+      </div>
+    </div>
+
+    <!-- PAGE 3: MESSAGE -->
+    <div id="page-letter" class="page">
+      <div class="photo-row">
+        <img src="158280.jpg" alt="Memory 1" />
+        <img src="158281.jpg" alt="Memory 2" />
+        <img src="158282.jpg" alt="Memory 3" />
+      </div>
+
+      <div class="letter-box">
+        <h1 class="romantic-title letter-title">To My Beautiful Princess 💖</h1>
+        <div class="letter-body">
+          <p>Every year that passes brings me closer to you. I’ve reached a point where I can’t imagine ever being apart from you. I want to spend my entire life by your side.</p>
+          <p>You are everything to me. You have become the center of my life, my days, my future, and my dreams. I can’t picture myself anywhere but beside you, in our warm home, with our children.</p>
+          <p>Even though I couldn’t be there with you in person this year, my soul is with you every second. My wish this year is that next Christmas, we’ll be wrapping gifts and putting up decorations together, surrounded by happiness.</p>
+          <p>You are the most precious thing in my life, my princess, my baby, and the wish I will keep wishing for until it comes true.</p>
+          <p>I wish your heart peace, happiness, joy, and good luck this year and every year after. Be happy, my love.</p>
+          <div class="letter-signature">You will always be my lil innie 💖</div>
+        </div>
+      </div>
+
+      <div class="photo-row">
+        <img src="158284.jpg" alt="Memory 4" />
+        <img src="158285.jpg" alt="Memory 5" />
+        <img src="158286.jpg" alt="Memory 6" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Password check
+    const passwordInput = document.getElementById('password-input');
+    passwordInput.addEventListener('keypress', function (e) {
+      if (e.key === 'Enter') checkPassword();
+    });
+
+    function checkPassword() {
+      const value = passwordInput.value.trim();
+      const errorMsg = document.getElementById('error-msg');
+      if (value === '622021') {
+        errorMsg.textContent = '';
+        document.getElementById('page-password').classList.remove('active');
+        document.getElementById('page-question').classList.add('active');
+      } else {
+        errorMsg.textContent = 'Wrong password, try again my love! 💔';
+        passwordInput.value = '';
+        passwordInput.focus();
+      }
+    }
+
+    // Runaway NO button phrases
+    const phrases = [
+      "Are You Sure?",
+      "Really? Really?",
+      "L2a L2aaa",
+      "Wrong button",
+      "Nooooooo",
+      "Chanzier",
+      "Girl, Be Polite",
+      "Still ???",
+      "STILL ????",
+      "Shamota 😒",
+      "Ugh",
+      "You're tiring",
+      "No No",
+      "That's Impossible",
+      "Stop",
+      "STOOOP",
+      "Still ?? 🤨",
+      "Pfff"
+    ];
+
+    let phraseIndex = 0;
+
+    function moveNoButton() {
+      const noBtn = document.getElementById('no-btn');
+      const tauntText = document.getElementById('taunt-text');
+
+      // Show phrase and loop when done
+      tauntText.textContent = phrases[phraseIndex];
+      phraseIndex = (phraseIndex + 1) % phrases.length;
+
+      // Move button to a random visible position on screen
+      noBtn.style.position = 'fixed';
+      const padding = 20;
+      const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+      const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+      const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+      const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+      noBtn.style.left = randomX + 'px';
+      noBtn.style.top = randomY + 'px';
+    }
+
+    // Go to love letter page
+    function goToLetter() {
+      const noBtn = document.getElementById('no-btn');
+      noBtn.style.display = 'none';
+      document.getElementById('page-question').classList.remove('active');
+      document.getElementById('page-letter').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Snowfall animation
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height, snowflakes = [];
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+
+    function createSnowflakes() {
+      snowflakes = [];
+      const count = Math.min(130, Math.floor(window.innerWidth / 10));
+      for (let i = 0; i < count; i++) {
+        snowflakes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 3.5 + 1.2,
+          d: Math.random() * 1.2 + 0.5,
+          drift: Math.random() * 1 - 0.5
+        });
+      }
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.beginPath();
+      for (let f of snowflakes) {
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
+      }
+      ctx.fill();
+      updateSnow();
+      requestAnimationFrame(drawSnow);
+    }
+
+    function updateSnow() {
+      for (let f of snowflakes) {
+        f.y += f.d;
+        f.x += f.drift;
+        if (f.y > height) {
+          f.y = -5;
+          f.x = Math.random() * width;
+        }
+        if (f.x > width) f.x = 0;
+        if (f.x < 0) f.x = width;
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      createSnowflakes();
+    });
+
+    resizeCanvas();
+    createSnowflakes();
+    drawSnow();
+  </script>
+</body>
+</html>
